@@ -30,7 +30,7 @@ main{max-width:1120px;margin:0 auto;padding:22px 16px 60px}.hero{display:flex;ga
 </main>
 <div class="modal-backdrop" id="randomModal" role="dialog" aria-modal="true" aria-labelledby="randomTitle"><div class="modal"><div class="modal-head"><h2>Случайное аниме</h2><button id="closeRandom" aria-label="Закрыть">✕</button></div><div id="randomContent"></div><div class="modal-actions"><button id="anotherRandom" class="primary">Ещё одно</button><button id="randomPlan">В планы</button></div></div></div>
 <script>
-const API='https://shikimori.one/api/animes', TARGET=1000, PAGE_SIZE=50, CACHE_KEY='anime-watchlist-shikimori-v1', STATE_KEY='anime-watchlist-state';
+const API='https://shikimori.io/api/animes', TARGET=1000, PAGE_SIZE=50, CACHE_KEY='anime-watchlist-shikimori-v2', STATE_KEY='anime-watchlist-state';
 const $=id=>document.getElementById(id);
 let catalog=[], user=JSON.parse(localStorage.getItem(STATE_KEY)||'{}'), current='all', tasteOnly=false, noHarem=true, randomId=null, lastRandomId=null;
 const norm=s=>(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'').replace(/[^a-zа-яё0-9]+/gi,' ').trim();
