@@ -1,138 +1,80 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#10131b">
-<meta name="description" content="Личный каталог из 400 популярных аниме с отметками просмотра и фильтрами.">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>Anime Watchlist — 400</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17191d"><meta name="description" content="Личный каталог аниме на основе Shikimori.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Anime Archive</title>
 <style>
-:root{color-scheme:dark;--bg:#0c0f15;--panel:#151a24;--panel2:#1b2230;--line:#283142;--txt:#eef2fa;--muted:#929db0;--accent:#f06b78;--green:#54c79a}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172033 0,#0c0f15 55%);color:var(--txt);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{position:sticky;top:0;z-index:5;background:#0c0f15ed;backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:14px max(16px,env(safe-area-inset-left))}
-.head{max-width:1100px;margin:auto;display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(140deg,#ff6978,#a34cff);display:grid;place-items:center;font-size:23px;font-weight:900}.brand{flex:1}.brand strong{display:block;font-size:17px;letter-spacing:.2px}.brand small{color:var(--muted)}
-button,select,input{font:inherit}button{border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--txt);padding:10px 13px;cursor:pointer}button:active{transform:scale(.98)}button.primary{background:var(--accent);border-color:var(--accent);color:#190d12;font-weight:750}
-main{max-width:1100px;margin:0 auto;padding:18px 16px 60px}.hero{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:8px 0 18px}.hero h1{font-size:clamp(24px,5vw,34px);margin:0 0 4px}.hero p{margin:0;color:var(--muted)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:18px 0}.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}.stat b{display:block;font-size:22px}.stat span{color:var(--muted);font-size:12px}
-.toolbar{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;margin:14px 0;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:9px}
-input,select{width:100%;min-width:0;background:#0e131c;border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:11px}
-.toggles{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.chip{border-radius:99px;padding:8px 12px;color:var(--muted)}.chip.active{background:#37222d;border-color:#8e4354;color:#ffb2ba}
-#status{color:var(--muted);font-size:13px;margin:12px 2px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.card{display:flex;gap:12px;background:linear-gradient(145deg,#171d28,#121720);border:1px solid var(--line);border-radius:15px;padding:11px;min-width:0}
-.poster{width:76px;height:108px;flex:0 0 76px;object-fit:cover;border-radius:9px;background:#252c39}.info{min-width:0;flex:1}.title{font-weight:750;font-size:15px;line-height:1.25;margin:1px 0 5px;overflow-wrap:anywhere}.sub{font-size:12px;color:var(--muted);margin-bottom:7px}.tags{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0 9px}.tag{font-size:10px;color:#bdc7d8;background:#252e3d;border-radius:6px;padding:3px 6px}.score{color:#f4c66b;font-size:12px;font-weight:700}
-.actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.actions select{width:auto;flex:1;padding:7px;font-size:12px}.fav{padding:7px 9px}.fav.on{color:#ffcf69;border-color:#8b7138}
-.empty{grid-column:1/-1;padding:34px;text-align:center;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:15px}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:28px 10px}
-.progress{height:7px;background:#293141;border-radius:99px;overflow:hidden;margin-top:10px}.progress i{display:block;height:100%;background:linear-gradient(90deg,#ef6678,#9e70ff);width:0}
-#install{display:none}
-@media(max-width:650px){.toolbar{grid-template-columns:1fr 1fr}.toolbar input{grid-column:1/-1}.stats{grid-template-columns:repeat(4,1fr);gap:6px}.stat{padding:9px 7px}.stat b{font-size:18px}.stat span{font-size:10px}.grid{grid-template-columns:1fr}.poster{width:72px;height:102px;flex-basis:72px}.brand small{font-size:11px}}
-</style>
-</head>
+:root{color-scheme:dark;--bg:#111316;--panel:#1a1d22;--panel2:#22262c;--line:#30353d;--txt:#eceef1;--muted:#9ba1aa;--accent:#d7a46b;--green:#8fb59b;--blue:#9bb5c8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#15171a;border-bottom:1px solid var(--line);padding:12px 16px}.head{max-width:1120px;margin:auto;display:flex;align-items:center;gap:12px}.logo{width:38px;height:38px;border:1px solid #55504a;border-radius:8px;display:grid;place-items:center;color:var(--accent);font-size:19px;font-weight:800}.brand{flex:1}.brand strong{display:block;font-size:15px;letter-spacing:1.2px}.brand small{color:var(--muted);font-size:11px}button,select,input{font:inherit}button{border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--txt);padding:9px 12px;cursor:pointer}button:active{transform:translateY(1px)}button:disabled{opacity:.55;cursor:wait}.primary{background:var(--accent);border-color:var(--accent);color:#1a1713;font-weight:700}
+main{max-width:1120px;margin:0 auto;padding:22px 16px 60px}.hero{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:4px 0 18px}.hero h1{font-size:clamp(24px,5vw,32px);font-weight:650;letter-spacing:-.7px;margin:0 0 4px}.hero p{margin:0;color:var(--muted);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:18px 0}.stat{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:11px 13px}.stat b{display:block;font-size:21px;font-weight:650}.stat span{color:var(--muted);font-size:11px}.progress{height:4px;background:#2c3036;border-radius:10px;overflow:hidden}.progress i{display:block;height:100%;background:var(--green);width:0;transition:width .2s}
+.toggles{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0}.chip{border-radius:7px;padding:7px 11px;color:#b6bbc3;font-size:13px}.chip.active{background:#3a332b;border-color:#8d7355;color:#f0c99b}.toolbar{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px;margin:13px 0;display:grid;grid-template-columns:2fr 1.3fr 1fr 1fr;gap:8px}input,select{width:100%;min-width:0;background:#121519;border:1px solid var(--line);border-radius:7px;color:var(--txt);padding:10px;font-size:13px}
+#status{color:var(--muted);font-size:12px;margin:12px 2px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{display:flex;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px;min-width:0;transition:border-color .15s}.card.random-focus{border-color:var(--accent);box-shadow:0 0 0 1px #d7a46b33}.poster-link{display:block;flex:0 0 76px;height:108px}.poster{width:76px;height:108px;object-fit:cover;border-radius:5px;background:#2b3037}.info{min-width:0;flex:1}.title{font-weight:650;font-size:14px;line-height:1.3;margin:1px 0 5px;overflow-wrap:anywhere}.title a,.poster-link{color:inherit;text-decoration:none}.title a:hover{color:var(--accent)}.sub{font-size:11px;color:var(--muted);margin-bottom:6px}.tags{display:flex;flex-wrap:wrap;gap:4px;margin:5px 0 8px}.tag{font-size:10px;color:#c3c8cf;background:#292e35;border-radius:4px;padding:2px 6px}.score{color:#e4bd82;font-size:11px;font-weight:700}.actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.actions select{width:auto;flex:1;padding:6px;font-size:11px}.fav{padding:6px 9px}.fav.on{color:#edc27e;border-color:#8d7355}.empty{grid-column:1/-1;padding:30px;text-align:center;color:var(--muted);background:var(--panel);border:1px dashed var(--line);border-radius:9px}footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 10px;line-height:1.7}
+#install{display:none}.modal-backdrop{position:fixed;inset:0;z-index:20;background:#08090bd9;display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.open{display:flex}.modal{width:min(520px,100%);background:#1a1d22;border:1px solid #55504a;border-radius:12px;padding:16px;max-height:88vh;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.modal h2{font-size:19px;margin:0}.random-body{display:flex;gap:14px}.random-body img{width:112px;height:158px;object-fit:cover;border-radius:6px}.random-copy{min-width:0}.random-copy p{color:var(--muted);font-size:12px;margin:5px 0}.modal-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.modal-actions a{display:inline-block;text-decoration:none;border-radius:8px;padding:9px 12px;background:var(--accent);color:#1a1713;font-weight:700;font-size:13px}.modal-actions button{font-size:13px}
+@media(max-width:680px){.toolbar{grid-template-columns:1fr 1fr}.toolbar input{grid-column:1/-1}.stats{gap:6px}.stat{padding:9px 7px}.stat b{font-size:18px}.stat span{font-size:10px}.grid{grid-template-columns:1fr}.poster-link,.poster{width:72px;height:102px;flex-basis:72px}.brand small{font-size:10px}}
+</style></head>
 <body>
-<header><div class="head"><div class="logo">A</div><div class="brand"><strong>ANIME WATCHLIST</strong><small>Твой каталог · 400 популярных аниме</small></div><button id="install" class="primary">Установить</button><button id="backup" title="Экспорт списка">↥</button></div></header>
+<header><div class="head"><div class="logo">A</div><div class="brand"><strong>ANIME ARCHIVE</strong><small>Каталог · Shikimori</small></div><button id="install" class="primary">Установить</button><button id="backup" title="Экспорт списка">Экспорт</button></div></header>
 <main>
-<section class="hero"><div><h1>Что посмотреть дальше?</h1><p>Отмечай просмотренное, сохраняй планы и собирай свой список.</p></div><button id="refresh">↻ Обновить каталог</button></section>
-<section class="stats">
-<div class="stat"><b id="countAll">—</b><span>в каталоге</span></div>
-<div class="stat"><b id="countWatched">0</b><span>просмотрено</span></div>
-<div class="stat"><b id="countWatching">0</b><span>смотрю</span></div>
-<div class="stat"><b id="countPlan">0</b><span>в планах</span></div>
-</section>
+<section class="hero"><div><h1>Твоя библиотека аниме</h1><p>Ищи тайтлы, отмечай просмотренное и сохраняй то, что хочешь посмотреть.</p></div><button id="refresh">Обновить каталог</button></section>
+<section class="stats"><div class="stat"><b id="countAll">—</b><span>в каталоге</span></div><div class="stat"><b id="countWatched">0</b><span>просмотрено</span></div><div class="stat"><b id="countWatching">0</b><span>смотрю</span></div><div class="stat"><b id="countPlan">0</b><span>в планах</span></div></section>
 <div class="progress"><i id="progressBar"></i></div>
-<div class="toggles" id="statusTabs">
-<button class="chip active" data-status="all">Все</button><button class="chip" data-status="plan">В планах</button><button class="chip" data-status="watching">Смотрю</button><button class="chip" data-status="watched">Просмотрено</button><button class="chip" data-status="fav">Избранное ★</button>
-</div>
-<section class="toolbar">
-<input id="search" placeholder="Поиск по названию..." autocomplete="off">
-<select id="genre"><option value="">Все жанры</option></select>
-<select id="format"><option value="">Все форматы</option><option>TV</option><option>TV_SHORT</option><option>MOVIE</option><option>OVA</option><option>ONA</option><option>SPECIAL</option></select>
-<select id="sort"><option value="rank">Рейтинг AniList</option><option value="year">Сначала новые</option><option value="title">По названию</option></select>
-</section>
-<div class="toggles">
-<button id="taste" class="chip">✦ Под мои вкусы</button>
-<button id="noHarem" class="chip active">Без гарема / хентай</button>
-<button id="random" class="chip">🎲 Случайное аниме</button>
-</div>
-<div id="status">Загружаю каталог… При первом запуске нужен интернет. После загрузки список сохранится на устройстве.</div>
-<section class="grid" id="list"></section>
-<footer>Каталог использует открытые данные AniList. Это список для выбора тайтлов, не сервис просмотра. Отметки хранятся на этом устройстве. Сделай экспорт, чтобы перенести их на другой телефон.</footer>
+<div class="toggles" id="statusTabs"><button class="chip active" data-status="all">Все</button><button class="chip" data-status="plan">В планах</button><button class="chip" data-status="watching">Смотрю</button><button class="chip" data-status="watched">Просмотрено</button><button class="chip" data-status="fav">Избранное ★</button></div>
+<section class="toolbar"><input id="search" placeholder="Поиск по названию..." autocomplete="off"><select id="genre"><option value="">Все жанры</option></select><select id="format"><option value="">Все форматы</option><option value="tv">Сериал TV</option><option value="movie">Фильм</option><option value="ova">OVA</option><option value="ona">ONA</option><option value="special">Спецвыпуск</option><option value="tv_special">TV Special</option></select><select id="sort"><option value="rank">Рейтинг Shikimori</option><option value="year">Сначала новые</option><option value="title">По названию</option></select></section>
+<div class="toggles"><button id="taste" class="chip">✦ Под мои вкусы</button><button id="noHarem" class="chip active">Без гарема / этти</button><button id="random" class="chip">🎲 Случайное аниме</button></div>
+<div id="status">Загрузка каталога Shikimori…</div><section class="grid" id="list"></section>
+<footer>Данные каталога: Shikimori. Карточки открывают страницу тайтла на Shikimori. Сайт не размещает видео. Отметки и избранное хранятся на этом устройстве — периодически экспортируй список для резервной копии.</footer>
 </main>
+<div class="modal-backdrop" id="randomModal" role="dialog" aria-modal="true" aria-labelledby="randomTitle"><div class="modal"><div class="modal-head"><h2>Случайное аниме</h2><button id="closeRandom" aria-label="Закрыть">✕</button></div><div id="randomContent"></div><div class="modal-actions"><button id="anotherRandom" class="primary">Ещё одно</button><button id="randomPlan">В планы</button></div></div></div>
 <script>
-const API='https://graphql.anilist.co';
-const query=`query ($page:Int) { Page(page:$page, perPage:50) { media(type:ANIME, sort:SCORE_DESC, isAdult:false) { id title { romaji english native } seasonYear episodes format genres averageScore siteUrl coverImage { large } } } }`;
+const API='https://shikimori.one/api/animes', TARGET=1000, PAGE_SIZE=50, CACHE_KEY='anime-watchlist-shikimori-v1', STATE_KEY='anime-watchlist-state';
 const $=id=>document.getElementById(id);
-let catalog=[], user=JSON.parse(localStorage.getItem('anime-watchlist-state')||'{}'), current='all', tasteOnly=false, noHarem=true;
-const knownWatched=['vinland saga','overlord','mushoku tensei','dororo','the promised neverland','solo leveling','hell’s paradise','hells paradise','talentless nana','kill la kill'];
-const norm=s=>(s||'').toLowerCase().replace(/[’']/g,"").replace(/[^a-zа-яё0-9]+/gi,' ').trim();
-function getState(id){return user[id]||{status:'',fav:false}}
-function save(){localStorage.setItem('anime-watchlist-state',JSON.stringify(user));renderStats()}
-function isKnownWatched(a){let names=[a.title.english,a.title.romaji].filter(Boolean).map(norm);return knownWatched.some(x=>names.some(n=>n.includes(norm(x))||norm(x).includes(n)))}
-function escapeHTML(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+let catalog=[], user=JSON.parse(localStorage.getItem(STATE_KEY)||'{}'), current='all', tasteOnly=false, noHarem=true, randomId=null, lastRandomId=null;
+const norm=s=>(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'').replace(/[^a-zа-яё0-9]+/gi,' ').trim();
+const watchedSeed=['vinland saga','overlord','mushoku tensei','dororo','the promised neverland','solo leveling','hells paradise','talentless nana'];
+const FR={
+'action':'Action','экшен':'Action','adventure':'Aventure','приключения':'Aventure','comedy':'Comédie','комедия':'Comédie','drama':'Drame','драма':'Drame','fantasy':'Fantasy','фэнтези':'Fantasy','science fiction':'Science-fiction','sci fi':'Science-fiction','science fiction':'Science-fiction','фантастика':'Science-fiction','horror':'Horreur','ужасы':'Horreur','mystery':'Mystère','детектив':'Mystère','romance':'Romance','романтика':'Romance','slice of life':'Tranche de vie','повседневность':'Tranche de vie','sports':'Sport','спорт':'Sport','supernatural':'Surnaturel','сверхъестественное':'Surnaturel','thriller':'Thriller','триллер':'Thriller','psychological':'Psychologique','психологическое':'Psychologique','music':'Musique','музыка':'Musique','ecchi':'Ecchi','этти':'Ecchi','hentai':'Hentai','хентай':'Hentai','harem':'Harem','гарем':'Harem','isekai':'Isekai','исекай':'Isekai','reincarnation':'Réincarnation','реинкарнация':'Réincarnation','time travel':'Voyage dans le temps','путешествие во времени':'Voyage dans le temps','survival':'Survie','выживание':'Survie','martial arts':'Arts martiaux','боевые искусства':'Arts martiaux','revenge':'Vengeance','месть':'Vengeance','school':'École','школа':'École','military':'Militaire','военное':'Militaire','historical':'Historique','исторический':'Historique','demons':'Démons','демоны':'Démons','magic':'Magie','магия':'Magie','mecha':'Mecha','меха':'Mecha','parody':'Parodie','пародия':'Parodie','police':'Police','полиция':'Police','samurai':'Samouraï','самураи':'Samouraï','space':'Espace','космос':'Espace','vampire':'Vampires','вампиры':'Vampires','video game':'Jeu vidéo','игры':'Jeu vidéo','detective':'Enquête','детективы':'Enquête','cgdct':'Cute girls doing cute things','iyashikei':'Iyashikei','gourmet':'Cuisine','кулинария':'Cuisine','award winning':'Primé','любовный многоугольник':'Triangle amoureux','любовь':'Amour','организованная преступность':'Crime organisé','зомби':'Zombies','постапокалиптика':'Post-apocalyptique','путешествия':'Voyage','работа':'Travail','андроиды':'Androïdes','роботы':'Robots','эстетика':'Esthétique','детская фантастика':'Fantasy jeunesse','боевик':'Action','боевое фэнтези':'Fantasy d’action','городское фэнтези':'Fantasy urbaine','психологический триллер':'Thriller psychologique','постапокалиптический':'Post-apocalyptique','реалистичный':'Réaliste','сёдзё':'Shōjo','сёнэн':'Shōnen','дзёсэй':'Josei','сэйнэн':'Seinen','дзюсэй':'Josei','спокон':'Sport','махо-сёдзё':'Mahō shōjo','юри':'Yuri','яой':'Yaoi','сёдзё-ай':'Shōjo-ai','сёнэн-ай':'Shōnen-ai','kids':'Jeunesse','childcare':'Enfance','childhood friends':'Amis d’enfance','coming of age':'Passage à l’âge adulte','love polygon':'Triangle amoureux','love triangle':'Triangle amoureux','crossdressing':'Travestissement','cross dressing':'Travestissement','gender bender':'Inversion des genres','gore':'Horreur graphique','splatter':'Horreur graphique','survival game':'Jeu de survie','death game':'Jeu de survie','dystopia':'Dystopie','utopia':'Utopie','post apocalyptic':'Post-apocalyptique','urban fantasy':'Fantasy urbaine','dark fantasy':'Dark fantasy','high fantasy':'High fantasy','low fantasy':'Low fantasy','space opera':'Space opera','military':'Militaire','military fiction':'Fiction militaire','detective':'Enquête','crime':'Crime','mafia':'Mafia','organized crime':'Crime organisé','politics':'Politique','political':'Politique','law':'Justice','legal':'Juridique','showbiz':'Show-business','performing arts':'Arts du spectacle','theatre':'Théâtre','cooking':'Cuisine','gourmet':'Gastronomie','food':'Gastronomie','family':'Famille','friendship':'Amitié','pets':'Animaux de compagnie','animals':'Animaux','racing':'Course','strategy game':'Jeu de stratégie','visual novel':'Roman visuel','video game':'Jeu vidéo','video games':'Jeux vidéo','workplace':'Monde du travail','work':'Travail','androids':'Androïdes','robots':'Robots','aliens':'Extraterrestres','ghosts':'Fantômes','monsters':'Monstres','angels':'Anges','gods':'Dieux','dragons':'Dragons','super power':'Super-pouvoirs','super powers':'Super-pouvoirs','superhero':'Super-héros','cultivation':'Cultivation','wuxia':'Wuxia','xianxia':'Xianxia','iyashikei':'Iyashikei','cgdct':'Girls cute doing cute things','award winning':'Primé','historical':'Historique','historical fiction':'Fiction historique','kids':'Jeunesse','детское':'Jeunesse','historical':'Historique','historical fiction':'Fiction historique','martial arts':'Arts martiaux','super power':'Super-pouvoirs','super powers':'Super-pouvoirs','superhero':'Super-héros','супер сила':'Super-pouvoirs','gore':'Violence graphique','взрослые персонажи':'Personnages adultes','anthropomorphic':'Anthropomorphisme','animals':'Animaux','pets':'Animaux de compagnie','racing':'Course','course':'Course','strategy game':'Jeu de stratégie','visual novel':'Roman visuel','video games':'Jeux vidéo','workplace':'Monde du travail','work':'Travail','crime':'Crime','organized crime':'Crime organisé','mafia':'Mafia','politics':'Politique','law':'Justice','showbiz':'Show-business','performing arts':'Arts du spectacle','cooking':'Cuisine','food':'Gastronomie','family':'Famille','friendship':'Amitié','coming of age':'Passage à l’âge adulte','body swapping':'Échange de corps','gender bender':'Inversion des genres','crossdressing':'Travestissement','dystopian':'Dystopie','post-apocalyptic':'Post-apocalyptique','steampunk':'Steampunk','cyberpunk':'Cyberpunk','aliens':'Extraterrestres','ghosts':'Fantômes','monsters':'Monstres','angels':'Anges','gods':'Dieux','dragons':'Dragons','cultivation':'Cultivation','wuxia':'Wuxia','xianxia':'Xianxia','revenge':'Vengeance','isekai':'Isekai','reincarnation':'Réincarnation','time travel':'Voyage dans le temps','survival':'Survie','ethics':'Éthique','этти':'Ecchi','гарем':'Harem','питомцы':'Animaux','животные':'Animaux','психологическое':'Psychologique','фантастика':'Science-fiction','приключенческий':'Aventure','драма':'Drame','комедия':'Comédie','фэнтези':'Fantasy','боевик':'Action'
+};
+function genreLabel(g){let keys=[g?.name,g?.russian].filter(Boolean);for(const k of keys){const v=FR[norm(k)];if(v)return v}return keys[0]||'Autre'}
+function animeId(a){return 'shiki:'+a.id}
+function getState(id){return user[animeId(id)]||{status:'',fav:false}}
+function save(){localStorage.setItem(STATE_KEY,JSON.stringify(user));renderStats()}
+function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function titleOf(a){return a.russian||a.name||'Без названия'}
+function linkOf(a){return a.url?.startsWith('http')?a.url:'https://shikimori.one'+(a.url||('/animes/'+a.id))}
+function imageOf(a){let p=a.image?.original||a.image?.preview||a.image?.x96||'';return p?(p.startsWith('http')?p:'https://shikimori.one'+p):''}
+function kindOf(a){return ({tv:'tv',movie:'movie',ova:'ova',ona:'ona',special:'special',tv_special:'tv_special',music:'music'})[a.kind]||a.kind||''}
+function isSafe(a){const gs=(a.genres||[]).map(g=>norm((g.name||'')+' '+(g.russian||'')));return !gs.some(g=>g.includes('hentai')||g.includes('хентай'))&&!['rx'].includes(a.rating)}
 async function loadCatalog(force=false){
- $('status').textContent='Загружаю топ-400 из AniList… Первый запуск может занять несколько секунд.';
- $('refresh').disabled=true;
+ $('refresh').disabled=true;$('status').textContent='Загружаю аниме из Shikimori…';
  try{
-  if(!force){let cached=localStorage.getItem('anime-watchlist-catalog');if(cached){catalog=JSON.parse(cached)}}
-  if(!catalog.length||force){
-   let all=[];
-   for(let p=1;p<=8;p++){
-    const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({query,variables:{page:p}})});
-    if(!r.ok)throw new Error('AniList ответил '+r.status);
-    const j=await r.json();all.push(...(j.data?.Page?.media||[]));
-    $('status').textContent=`Получаю каталог: ${Math.min(p*50,400)} / 400`;
-    if(p<8)await new Promise(res=>setTimeout(res,1150));
+  if(!force){try{const cached=localStorage.getItem(CACHE_KEY);if(cached)catalog=JSON.parse(cached)}catch{catalog=[]}}
+  if(!catalog.length||force){let all=[];const pages=Math.ceil(TARGET/PAGE_SIZE);
+   for(let page=1;page<=pages;page++){
+    const url=new URL(API);url.searchParams.set('limit',PAGE_SIZE);url.searchParams.set('order','ranked');url.searchParams.set('page',page);url.searchParams.set('censored','true');
+    let response;for(let attempt=0;attempt<2;attempt++){try{response=await fetch(url.toString(),{headers:{'Accept':'application/json'}});if(response.ok)break;throw new Error('Shikimori: '+response.status)}catch(err){if(attempt===1)throw err;await new Promise(r=>setTimeout(r,1300))}}
+    const batch=await response.json();if(!Array.isArray(batch))throw new Error('Неожиданный ответ Shikimori API');all.push(...batch.filter(isSafe));
+    $('status').textContent=`Загрузка из Shikimori: ${Math.min(page*PAGE_SIZE,TARGET)} / ${TARGET}`;
+    if(page<pages)await new Promise(r=>setTimeout(r,850));
    }
-   catalog=all.filter(a=>a.genres?.length).slice(0,400);
-   localStorage.setItem('anime-watchlist-catalog',JSON.stringify(catalog));
+   const seen=new Set();catalog=all.filter(a=>{if(seen.has(a.id))return false;seen.add(a.id);return true}).slice(0,TARGET);
+   localStorage.setItem(CACHE_KEY,JSON.stringify(catalog));
   }
-  for(const a of catalog){if(!user[a.id]&&isKnownWatched(a))user[a.id]={status:'watched',fav:false}}
-  save();fillGenres();render();
-  $('status').textContent=`Загружено ${catalog.length} тайтлов. Каталог сохранён на устройстве и будет доступен без интернета после первого запуска.`;
- }catch(e){
-  if(catalog.length){render();$('status').textContent='Не удалось обновить каталог, показываю сохранённую копию. Проверь интернет.'}
-  else $('status').textContent='Не удалось загрузить каталог. Нужен интернет при первом запуске. Ошибка: '+e.message;
- }finally{$('refresh').disabled=false}
+  seedKnownWatched();fillGenres();render();$('status').textContent=`Загружено ${catalog.length} аниме из Shikimori. Каталог сохранён на устройстве.`;
+ }catch(e){if(catalog.length){fillGenres();render();$('status').textContent='Не удалось подключиться к Shikimori. Показываю сохранённую копию каталога.'}else $('status').textContent='Не удалось загрузить каталог. Проверь интернет и обнови страницу. Ошибка: '+e.message}
+ finally{$('refresh').disabled=false}
 }
-function fillGenres(){let genres=[...new Set(catalog.flatMap(a=>a.genres||[]))].filter(g=>!['Hentai'].includes(g)).sort();$('genre').innerHTML='<option value="">Все жанры</option>'+genres.map(g=>`<option>${escapeHTML(g)}</option>`).join('')}
-function renderStats(){let vals=Object.values(user);let w=vals.filter(x=>x.status==='watched').length,ing=vals.filter(x=>x.status==='watching').length,p=vals.filter(x=>x.status==='plan').length;$('countAll').textContent=catalog.length||'—';$('countWatched').textContent=w;$('countWatching').textContent=ing;$('countPlan').textContent=p;$('progressBar').style.width=(catalog.length?Math.min(100,w/catalog.length*100):0)+'%'}
-function filtered(){
- let q=norm($('search').value),g=$('genre').value,f=$('format').value;
- let arr=catalog.filter(a=>{
-  let s=getState(a.id),names=norm((a.title.english||'')+' '+(a.title.romaji||'')+' '+(a.title.native||''));
-  if(q&&!names.includes(q))return false;if(g&&!a.genres.includes(g))return false;if(f&&a.format!==f)return false;
-  if(current==='fav'&&!s.fav)return false;if(['plan','watching','watched'].includes(current)&&s.status!==current)return false;
-  if(noHarem&&(a.genres||[]).some(x=>['Hentai','Ecchi','Harem'].includes(x)))return false;
-  if(tasteOnly&&!((a.genres||[]).some(x=>['Action','Adventure','Fantasy','Thriller','Supernatural','Psychological'].includes(x))))return false;
-  return true;
- });
- const sort=$('sort').value;
- if(sort==='year')arr.sort((a,b)=>(b.seasonYear||0)-(a.seasonYear||0));
- if(sort==='title')arr.sort((a,b)=>(a.title.english||a.title.romaji).localeCompare(b.title.english||b.title.romaji));
- if(sort==='rank')arr.sort((a,b)=>(b.averageScore||0)-(a.averageScore||0));
- return arr;
-}
-function render(){
- renderStats();let arr=filtered();$('status').textContent=`Показано ${arr.length} из ${catalog.length} аниме`;
- $('list').innerHTML=arr.map(a=>{
-  let s=getState(a.id),title=a.title.english||a.title.romaji||'Без названия';
-  let tags=(a.genres||[]).filter(x=>x!=='Hentai').slice(0,4).map(x=>`<span class="tag">${escapeHTML(x)}</span>`).join('');
-  return `<article class="card"><img class="poster" loading="lazy" src="${escapeHTML(a.coverImage?.large||'')}" alt="" onerror="this.style.visibility='hidden'"><div class="info"><div class="title">${escapeHTML(title)}</div><div class="sub">${a.seasonYear||'Год неизвестен'} · ${escapeHTML(a.format||'Anime')} · ${a.episodes||'?'} сер. <span class="score">★ ${a.averageScore?(a.averageScore/10).toFixed(1):'—'}</span></div><div class="tags">${tags}</div><div class="actions"><select aria-label="Статус" onchange="setStatus(${a.id},this.value)"><option value="" ${!s.status?'selected':''}>Не отмечено</option><option value="plan" ${s.status==='plan'?'selected':''}>В планах</option><option value="watching" ${s.status==='watching'?'selected':''}>Смотрю</option><option value="watched" ${s.status==='watched'?'selected':''}>Просмотрено ✓</option></select><button class="fav ${s.fav?'on':''}" onclick="toggleFav(${a.id})" aria-label="Избранное">${s.fav?'★':'☆'}</button><button class="fav" onclick="window.open('${escapeHTML(a.siteUrl)}','_blank')" aria-label="Подробнее">↗</button></div></div></article>`;
- }).join('')||'<div class="empty">Ничего не найдено. Попробуй изменить фильтры.</div>';
-}
-window.setStatus=(id,status)=>{user[id]={...(user[id]||{}),status,fav:getState(id).fav};save();render()};
-window.toggleFav=id=>{user[id]={...getState(id),fav:!getState(id).fav};save();render()};
-$('search').addEventListener('input',render);['genre','format','sort'].forEach(id=>$(id).addEventListener('change',render));
-$('statusTabs').addEventListener('click',e=>{let b=e.target.closest('button[data-status]');if(!b)return;current=b.dataset.status;document.querySelectorAll('#statusTabs button').forEach(x=>x.classList.toggle('active',x===b));render()});
-$('taste').onclick=()=>{tasteOnly=!tasteOnly;$('taste').classList.toggle('active',tasteOnly);render()};
-$('noHarem').onclick=()=>{noHarem=!noHarem;$('noHarem').classList.toggle('active',noHarem);render()};
-$('random').onclick=()=>{let arr=filtered().filter(a=>!getState(a.id).status);if(!arr.length){$('status').textContent='Нет неотмеченных тайтлов по текущим фильтрам.';return}let a=arr[Math.floor(Math.random()*arr.length)];$('search').value=a.title.english||a.title.romaji;render();window.scrollTo({top:document.querySelector('.toolbar').offsetTop-70,behavior:'smooth'})};
-$('refresh').onclick=()=>{catalog=[];loadCatalog(true)};
-$('backup').onclick=()=>{let blob=new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),state:user},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='anime-watchlist-backup.json';a.click();URL.revokeObjectURL(a.href)};
-let installPrompt;$('install').addEventListener('click',async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('install').style.display='none'}else alert('Открой меню Chrome и выбери «Добавить на главный экран». Для установки PWA приложение должно быть открыто по HTTPS.')});
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('install').style.display='block'});
-if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-loadCatalog();
-</script>
-</body></html>
+function seedKnownWatched(){for(const a of catalog){const names=[a.name,a.russian].map(norm);if(!user[animeId(a.id)]&&watchedSeed.some(x=>names.some(n=>n===norm(x)||n.includes(norm(x)))))user[animeId(a.id)]={status:'watched',fav:false}}save()}
+function fillGenres(){let m=new Map();for(const a of catalog)for(const g of a.genres||[])if(g.id&&!m.has(String(g.id)))m.set(String(g.id),genreLabel(g));let options=[...m.entries()].sort((a,b)=>a[1].localeCompare(b[1],'fr'));$('genre').innerHTML='<option value="">Все жанры</option>'+options.map(([id,label])=>`<option value="${escapeHTML(id)}">${escapeHTML(label)}</option>`).join('')}
+function renderStats(){const vals=Object.entries(user).filter(([k])=>k.startsWith('shiki:')).map(([,v])=>v);let w=vals.filter(x=>x.status==='watched').length,ing=vals.filter(x=>x.status==='watching').length,p=vals.filter(x=>x.status==='plan').length;$('countAll').textContent=catalog.length||'—';$('countWatched').textContent=w;$('countWatching').textContent=ing;$('countPlan').textContent=p;$('progressBar').style.width=(catalog.length?Math.min(100,w/catalog.length*100):0)+'%'}
+function filtered(){let q=norm($('search').value),g=$('genre').value,f=$('format').value;let arr=catalog.filter(a=>{let s=getState(a.id),names=norm([a.russian,a.name].join(' '));if(q&&!names.includes(q))return false;if(g&&!(a.genres||[]).some(x=>String(x.id)===g))return false;if(f&&kindOf(a)!==f)return false;if(current==='fav'&&!s.fav)return false;if(['plan','watching','watched'].includes(current)&&s.status!==current)return false;if(noHarem&&(a.genres||[]).some(x=>['harem','ecchi','hentai'].includes(norm(x.name))||['гарем','этти','хентай'].includes(norm(x.russian))))return false;if(tasteOnly&&!((a.genres||[]).some(x=>['action','adventure','fantasy','thriller','supernatural','psychological','isekai'].includes(norm(x.name)))))return false;return true});const sort=$('sort').value;if(sort==='year')arr.sort((a,b)=>(b.aired_on||'').localeCompare(a.aired_on||''));if(sort==='title')arr.sort((a,b)=>titleOf(a).localeCompare(titleOf(b),'fr'));if(sort==='rank')arr.sort((a,b)=>(Number(b.score)||0)-(Number(a.score)||0));return arr}
+function render(){renderStats();const arr=filtered();$('status').textContent=`${arr.length} аниме из ${catalog.length}`;$('list').innerHTML=arr.map(a=>{const s=getState(a.id),title=titleOf(a),genres=(a.genres||[]).filter(g=>!['hentai','хентай'].includes(norm(g.name))&&!['хентай'].includes(norm(g.russian))).slice(0,5).map(g=>`<span class="tag">${escapeHTML(genreLabel(g))}</span>`).join(''),img=imageOf(a),url=linkOf(a),year=(a.aired_on||'').slice(0,4),fmt=kindOf(a).toUpperCase();return `<article class="card ${String(randomId)===String(a.id)?'random-focus':''}" id="anime-${a.id}"><a class="poster-link" href="${escapeHTML(url)}" target="_blank" rel="noopener"><img class="poster" loading="lazy" src="${escapeHTML(img)}" alt="${escapeHTML(title)}" onerror="this.style.opacity='.2'"></a><div class="info"><div class="title"><a href="${escapeHTML(url)}" target="_blank" rel="noopener">${escapeHTML(title)}</a></div><div class="sub">${year||'—'} · ${escapeHTML(fmt)} · ${a.episodes||'?'} ép. <span class="score">★ ${a.score||'—'}</span></div><div class="tags">${genres}</div><div class="actions"><select aria-label="Statut" onchange="setStatus(${a.id},this.value)"><option value="" ${!s.status?'selected':''}>Non marqué</option><option value="plan" ${s.status==='plan'?'selected':''}>À voir</option><option value="watching" ${s.status==='watching'?'selected':''}>En cours</option><option value="watched" ${s.status==='watched'?'selected':''}>Vu ✓</option></select><button class="fav ${s.fav?'on':''}" onclick="toggleFav(${a.id})" aria-label="Favori">${s.fav?'★':'☆'}</button><a class="fav" href="${escapeHTML(url)}" target="_blank" rel="noopener" aria-label="Fiche Shikimori" style="text-decoration:none">↗</a></div></div></article>`}).join('')||'<div class="empty">Aucun résultat. Essaie de modifier les filtres.</div>'}
+window.setStatus=(id,status)=>{const key=animeId(id);user[key]={...(user[key]||{}),status,fav:getState(id).fav};save();render()};window.toggleFav=id=>{const key=animeId(id);user[key]={...getState(id),fav:!getState(id).fav};save();render()};
+function showRandom(){const arr=filtered();if(!arr.length){$('status').textContent='Нет аниме по текущим фильтрам.';return}let pool=arr.filter(a=>a.id!==lastRandomId);if(!pool.length)pool=arr;const a=pool[Math.floor(Math.random()*pool.length)];randomId=a.id;lastRandomId=a.id;$('randomContent').innerHTML=`<div class="random-body"><img src="${escapeHTML(imageOf(a))}" alt=""><div class="random-copy"><h3 id="randomTitle" style="margin:0;font-size:17px">${escapeHTML(titleOf(a))}</h3><p>${(a.aired_on||'').slice(0,4)} · ${escapeHTML((a.kind||'').toUpperCase())} · ${a.episodes||'?'} épisodes</p><p>★ ${escapeHTML(a.score||'—')} / 10</p><div class="tags">${(a.genres||[]).slice(0,7).map(g=>`<span class="tag">${escapeHTML(genreLabel(g))}</span>`).join('')}</div></div></div><div class="modal-actions"><a href="${escapeHTML(linkOf(a))}" target="_blank" rel="noopener">Открыть на Shikimori ↗</a></div>`;$('randomModal').classList.add('open');render()}
+$('search').addEventListener('input',render);['genre','format','sort'].forEach(id=>$(id).addEventListener('change',render));$('statusTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-status]');if(!b)return;current=b.dataset.status;document.querySelectorAll('#statusTabs button').forEach(x=>x.classList.toggle('active',x===b));render()});$('taste').onclick=()=>{tasteOnly=!tasteOnly;$('taste').classList.toggle('active',tasteOnly);render()};$('noHarem').onclick=()=>{noHarem=!noHarem;$('noHarem').classList.toggle('active',noHarem);render()};$('random').onclick=showRandom;$('anotherRandom').onclick=showRandom;$('closeRandom').onclick=()=>$('randomModal').classList.remove('open');$('randomModal').addEventListener('click',e=>{if(e.target===$('randomModal'))$('randomModal').classList.remove('open')});$('randomPlan').onclick=()=>{if(randomId!=null){setStatus(randomId,'plan');$('randomModal').classList.remove('open')}};$('refresh').onclick=()=>{catalog=[];loadCatalog(true)};
+$('backup').onclick=()=>{const blob=new Blob([JSON.stringify({version:2,exportedAt:new Date().toISOString(),state:user},null,2)],{type:'application/json'});const a=document.createElement('a');const u=URL.createObjectURL(blob);a.href=u;a.download='anime-archive-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+let installPrompt;$('install').addEventListener('click',async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('install').style.display='none'}else alert('Открой меню браузера и выбери «Добавить на главный экран».')});window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('install').style.display='block'});if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});loadCatalog();
+</script></body></html>

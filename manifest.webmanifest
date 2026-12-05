@@ -1,11 +1,10 @@
 {
-  "name": "Anime Watchlist — 400",
-  "short_name": "Anime List",
-  "description": "Личный каталог аниме с отметками просмотра",
-  "start_url": "./index.html",
+  "name": "Anime Archive Shikimori",
+  "short_name": "Anime Archive",
+  "start_url": "./",
   "display": "standalone",
-  "background_color": "#0c0f15",
-  "theme_color": "#10131b",
+  "background_color": "#111316",
+  "theme_color": "#17191d",
   "icons": [
     {
       "src": "icon.svg",
