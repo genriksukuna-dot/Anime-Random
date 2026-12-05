@@ -1,0 +1,17 @@
+{
+  "name": "Anime Watchlist — 400",
+  "short_name": "Anime List",
+  "description": "Личный каталог аниме с отметками просмотра",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0c0f15",
+  "theme_color": "#10131b",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
